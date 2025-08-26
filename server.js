@@ -34,11 +34,15 @@ app.delete("/todos/:id", (req, res) => {
   try {
     const { id } = req.params;
 
-    const remainingTodos = todos.filter((todo) => todo.id === parseInt(id));
+    if (todos[parseInt(id)]) {
+      const remainingTodos = todos.filter((todo) => todo.id === parseInt(id));
 
-    todos = [...remainingTodos];
+      todos = [...remainingTodos];
 
-    res.status(200).json({ message: "todo deleted successfully" });
+      res.status(200).json({ message: "todo deleted successfully" });
+    } else {
+      res.status(404).json({ message: "todo not found" });
+    }
   } catch (error) {
     console.log(error);
   }
